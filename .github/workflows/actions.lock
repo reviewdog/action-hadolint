@@ -20,7 +20,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/yamllint.yml':
         - 'actions/checkout@v7.0.1'
-        - 'reviewdog/action-yamllint@v1.26.1'
+        - 'reviewdog/action-yamllint@v1.26.2'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -69,8 +69,8 @@ dependencies:
         repo_id: 211116201
         uses:
             - 'reviewdog/action-setup@d8a7baabd7f3e8544ee4dbde3ee41d0011c3a93f'
-    'reviewdog/action-yamllint@v1.26.1':
-        ref: 'v1.26.1'
-        commit: 'sha1-b2c5cf322ce44e2ef076279842f3feb41ae92a70'
+    'reviewdog/action-yamllint@v1.26.2':
+        ref: 'v1.26.2'
+        commit: 'sha1-e5db7c3d66cd768d5f96082a8f964f8bdeef9130'
         owner_id: 48765237
         repo_id: 233270440

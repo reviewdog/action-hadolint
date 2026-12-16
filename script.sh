@@ -44,8 +44,20 @@ done
 INPUT_HADOLINT_FLAGS="$INPUT_HADOLINT_FLAGS $IGNORE_LIST"
 
 echo '::group:: Running hadolint with reviewdog 🐶 ...'
-git ls-files ${INCLUDES} --ignored --cached ${EXCLUDES} \
-  | xargs hadolint -f json ${INPUT_HADOLINT_FLAGS} \
+DOCKERFILES="${TEMP_PATH}/dockerfiles"
+git ls-files -z ${INCLUDES} --ignored --cached ${EXCLUDES} > "${DOCKERFILES}" || {
+  EXIT_CODE=$?
+  echo '::endgroup::'
+  exit "$EXIT_CODE"
+}
+
+if [ ! -s "${DOCKERFILES}" ]; then
+  echo 'No tracked Dockerfiles matched; skipping hadolint.'
+  echo '::endgroup::'
+  exit 0
+fi
+
+xargs -0 hadolint -f json ${INPUT_HADOLINT_FLAGS} < "${DOCKERFILES}" \
   | jq -f "${GITHUB_ACTION_PATH}/to-rdjson.jq" -c \
   | reviewdog -f="rdjson" \
     -name="${INPUT_TOOL_NAME}" \

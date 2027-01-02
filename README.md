@@ -71,6 +71,10 @@ with:
 
 Optional. Defaults to `*Dockerfile*`. List of folders and files to use for checking.
 
+The default pattern is case-sensitive. To lint lowercase names such as
+`pgadmin.dockerfile`, set `include: '*.dockerfile'`. If no tracked files
+match the include and exclude patterns, the action skips linting.
+
 Use `/%FOLDER%/*` to include whole folder or `%FILENAME%` to include certain files.
 
 Note that you can use wildcard to include certain file extensions, like `Dockerfile.*` will include `Dockerfile.dev`, but will not include `Dockerfile`.
